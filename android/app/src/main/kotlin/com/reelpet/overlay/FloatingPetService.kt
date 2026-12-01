@@ -76,8 +76,23 @@ class FloatingPetService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    private fun todayCount(): Int =
+        com.reelpet.storage.EventRepository.getInstance(this).getTodaySummary()["confirmedCount"] as Int
+
+    private val dayChanged = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            updateView(currentMood, todayCount(), currentEnergy)
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
+        currentReels = todayCount()
+        registerReceiver(dayChanged, android.content.IntentFilter().apply {
+            addAction(Intent.ACTION_DATE_CHANGED)
+            addAction(Intent.ACTION_TIME_CHANGED)
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+        })
         activeInstance = this
         createNotificationChannel()
         soundPool = android.media.SoundPool.Builder().setMaxStreams(1)
@@ -409,6 +424,7 @@ class FloatingPetService : Service() {
         bubble?.removeCallbacks(hideBubble)
         soundPool?.release()
         soundPool = null
+        unregisterReceiver(dayChanged)
         activeInstance = null
         if (floatingView != null) {
             try {

@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import '../models/ground_truth_model.dart';
 import '../models/reel_event_model.dart';
@@ -64,7 +64,8 @@ class TodaySummary {
   });
 }
 
-class ReelPetBridgeService extends ChangeNotifier {
+class ReelPetBridgeService extends ChangeNotifier with WidgetsBindingObserver {
+  Timer? _midnightTimer;
   static const MethodChannel _methodChannel = MethodChannel('com.reelpet/bridge');
   static const EventChannel _eventChannel = EventChannel('com.reelpet/events');
 
@@ -94,8 +95,28 @@ class ReelPetBridgeService extends ChangeNotifier {
   bool get isLoading => _isLoading;
 
   ReelPetBridgeService() {
+    WidgetsBinding.instance.addObserver(this);
+    _scheduleMidnight();
     _initEventListener();
     refreshAll();
+  }
+
+  void _scheduleMidnight() {
+    _midnightTimer?.cancel();
+    final now = DateTime.now();
+    final next = DateTime(now.year, now.month, now.day + 1);
+    _midnightTimer = Timer(next.difference(now), () {
+      _scheduleMidnight();
+      refreshAll();
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _scheduleMidnight();
+      refreshAll();
+    }
   }
 
   void _initEventListener() {
@@ -718,6 +739,8 @@ class ReelPetBridgeService extends ChangeNotifier {
   @override
   void dispose() {
     _isDisposed = true;
+    WidgetsBinding.instance.removeObserver(this);
+    _midnightTimer?.cancel();
     _eventSub?.cancel();
     super.dispose();
   }

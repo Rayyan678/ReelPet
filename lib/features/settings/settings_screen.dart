@@ -32,7 +32,7 @@ class SettingsScreen extends StatelessWidget {
             Card(
               child: ListTile(
                 title: const Text('Daily reel limit'),
-                subtitle: Text('${pet.dailyBudget} reels per day across all tracked apps'),
+                subtitle: Text('${pet.dailyBudget} reels across all tracked apps. Resets at local midnight.'),
                 trailing: const Icon(Icons.edit_outlined),
                 onTap: () async {
                   final limit = await showDialog<int>(
