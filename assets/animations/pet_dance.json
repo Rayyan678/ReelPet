@@ -1,0 +1,11 @@
+{
+  "name": "pet_dance",
+  "fps": 60,
+  "frames": 120,
+  "type": "sprite_sequence",
+  "metadata": {
+    "author": "ReelPet",
+    "description": "Happy pet dance animation loop celebrating focus goals"
+  }
+}
+

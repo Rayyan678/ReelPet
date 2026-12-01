@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ReelPet</string>
+    <string name="accessibility_service_label">ReelPet Detection Service</string>
+    <string name="accessibility_service_description">ReelPet observes only Instagram Reels, YouTube Shorts, and TikTok to track your short-form video consumption and help your virtual companion stay energetic. It never reads private messages, passwords, personal data, or captures screens.</string>
+    <string name="floating_pet_notification_title">ReelPet Companion Active</string>
+    <string name="floating_pet_notification_text">Lumi is watching over your screen time.</string>
+</resources>

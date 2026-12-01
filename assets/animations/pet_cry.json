@@ -1,0 +1,11 @@
+{
+  "name": "pet_cry",
+  "fps": 60,
+  "frames": 90,
+  "type": "sprite_sequence",
+  "metadata": {
+    "author": "ReelPet",
+    "description": "Exhausted/crying pet intervention animation triggered on doomscroll limit"
+  }
+}
+
